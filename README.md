@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🚀 DSA Sales Analytics & Benchmark System
-### Hệ thống Phân tích Dữ liệu Bán hàng & Đánh giá Hiệu năng với Segment Tree
+### Sales Data Analytics & Performance Benchmarking System with Segment Tree
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=nhtptt-dsa-project&label=PROJECT%20VIEWS&color=0e75b6&style=for-the-badge" alt="Project Views" />
@@ -11,101 +11,101 @@
   <img src="https://img.shields.io/badge/GUI-Swing-blue?style=for-the-badge" alt="Java Swing" />
 </p>
 
-**Một ứng dụng Desktop Java trực quan, kết hợp sức mạnh của cấu trúc dữ liệu Segment Tree để phân tích doanh thu theo thời gian thực và bộ công cụ Benchmark hiệu năng chuyên sâu.**
+**An intuitive Java Desktop application that combines the power of the Segment Tree data structure for real-time sales analytics with a comprehensive performance benchmarking suite.**
 
-[Tính năng nổi bật](#-tính-năng-nổi-bật) •
-[Cấu trúc dự án](#-cấu-trúc-dự-án) •
-[Hiệu năng thuật toán](#-phân-tích-thuật-toán--hiệu-năng) •
-[Cài đặt & Chạy](#-hướng-dẫn-cài-đặt--chạy)
+[Key Features](#-key-features) •
+[Project Structure](#-project-structure) •
+[Algorithm & Performance](#-algorithm-analysis--performance) •
+[Installation & Usage](#-installation--usage)
 
 ---
 
 </div>
 
-## ✨ Tính năng nổi bật
+## ✨ Key Features
 
-- 📊 **Phân tích dữ liệu tốc độ cao (`SegmentTreeAnalytics`)**: Áp dụng cấu trúc dữ liệu cây phân đoạn (Segment Tree) để xử lý các truy vấn khoảng (range queries) và cập nhật dữ liệu bán hàng cực nhanh.
-- 🖥️ **Giao diện đồ họa trực quan (`GUI`)**:
-  - `MainFrame`: Giao diện điều khiển trung tâm được thiết kế thân thiện, dễ thao tác.
-  - `SalesChartPanel`: Biểu đồ trực quan hóa dữ liệu doanh thu/bán hàng sinh động.
-- ⚡ **Bộ công cụ Benchmark (`BenchmarkRunner`)**: Tự động chạy các bài kiểm tra (stress test) và đo lường hiệu năng thời gian thực thi của các thuật toán trên nhiều kích thước dữ liệu khác nhau.
-- 🧩 **Kiến trúc tách biệt (Modular Design)**: Phân chia rõ ràng giữa tầng lõi xử lý thuật toán (`Core`), giao diện (`GUI`), đo lường hiệu năng (`bench`) và điểm khởi chạy (`Main`).
+- 📊 **High-Speed Data Analytics (`SegmentTreeAnalytics`)**: Implements the Segment Tree data structure to handle range queries and sales data updates at lightning speed.
+- 🖥️ **Intuitive Graphical User Interface (`GUI`)**:
+  - `MainFrame`: User-friendly central control dashboard designed for easy interaction.
+  - `SalesChartPanel`: Dynamic chart panel for visualizing sales and revenue data.
+- ⚡ **Benchmarking Suite (`BenchmarkRunner`)**: Automatically runs stress tests and measures algorithm execution times across various dataset sizes.
+- 🧩 **Modular Design**: Clean separation of concerns between the core algorithmic logic (`Core`), graphical interface (`GUI`), performance benchmarking (`bench`), and application entry point (`Main`).
 
 ---
 
-## 📁 Cấu trúc dự án
+## 📁 Project Structure
 
 ```text
 dsa-project-version_personal/
 ├── 📂 Core/
-│   ├── Core.java                   # Logic xử lý trung tâm & quản lý dữ liệu
-│   └── SegmentTreeAnalytics.java   # Cài đặt cấu trúc dữ liệu Segment Tree
+│   ├── Core.java                   # Core processing logic & data management
+│   └── SegmentTreeAnalytics.java   # Segment Tree data structure implementation
 ├── 📂 GUI/
-│   ├── MainFrame.java              # Cửa sổ giao diện chính của ứng dụng
-│   └── SalesChartPanel.java        # Panel vẽ biểu đồ phân tích doanh thu
+│   ├── MainFrame.java              # Main application window & UI
+│   └── SalesChartPanel.java        # Sales analytics chart visualization panel
 ├── 📂 bench/
-│   └── BenchmarkRunner.java        # Công cụ chạy benchmark & đo hiệu năng
+│   └── BenchmarkRunner.java        # Benchmark runner & performance measurement tool
 ├── 📂 Main/
-│   └── Main.java                   # Điểm khởi chạy chính (Entry point)
-└── README.md                       # Tài liệu hướng dẫn dự án
+│   └── Main.java                   # Application entry point
+└── README.md                       # Project documentation
 ```
 
 ---
 
-## 🧠 Phân tích thuật toán & Hiệu năng
+## 🧠 Algorithm Analysis & Performance
 
-Dự án tập trung giải quyết bài toán truy vấn và cập nhật dữ liệu liên tục với độ phức tạp tối ưu nhờ **Segment Tree**:
+This project focuses on solving continuous data query and update problems with optimal time complexity using a **Segment Tree**:
 
-| Thao tác | Duyệt mảng thường (Brute Force) | Segment Tree (`Core`) |
+| Operation | Brute Force (Array Scan) | Segment Tree (`Core`) |
 | :--- | :---: | :---: |
-| **Xây dựng cấu trúc (Build)** | $O(1)$ | $O(n)$ |
-| **Truy vấn khoảng (Range Query)** | $O(n)$ | **$O(\log n)$** |
-| **Cập nhật phần tử (Point Update)** | $O(1)$ | **$O(\log n)$** |
-| **Không gian bộ nhớ (Space)** | $O(n)$ | $O(4n)$ |
+| **Build** | $O(1)$ | $O(n)$ |
+| **Range Query** | $O(n)$ | **$O(\log n)$** |
+| **Point Update** | $O(1)$ | **$O(\log n)$** |
+| **Space Complexity** | $O(n)$ | $O(4n)$ |
 
-> 💡 *Bạn có thể kiểm chứng trực tiếp sự chênh lệch hiệu năng bằng cách chạy file `bench/BenchmarkRunner.java`.*
+> 💡 *You can verify the performance difference firsthand by running `bench/BenchmarkRunner.java`.*
 
 ---
 
-## 🛠️ Hướng dẫn cài đặt & Chạy
+## 🛠️ Installation & Usage
 
-### Yêu cầu hệ thống
-- **JDK 8** trở lên (khuyến nghị JDK 11 hoặc JDK 17+).
-- IDE bất kỳ (IntelliJ IDEA, Eclipse, VS Code) hoặc Terminal/Command Prompt.
+### Prerequisites
+- **JDK 8** or higher (JDK 11 or JDK 17+ recommended).
+- Any Java IDE (IntelliJ IDEA, Eclipse, VS Code) or Terminal/Command Prompt.
 
-### Các bước thực hiện
+### Getting Started
 
-1. **Clone repository về máy:**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/nhtptt/dsa-project-version_personal.git
    cd dsa-project-version_personal
    ```
 
-2. **Biên dịch mã nguồn:**
+2. **Compile the source code:**
    ```bash
    javac -d out Core/*.java GUI/*.java bench/*.java Main/*.java
    ```
 
-3. **Chạy ứng dụng GUI chính:**
+3. **Run the main GUI application:**
    ```bash
    java -cp out Main.Main
    ```
 
-4. **Chạy Benchmark hiệu năng (tuỳ chọn):**
+4. **Run the performance benchmark (optional):**
    ```bash
    java -cp out bench.BenchmarkRunner
    ```
 
-*(Lưu ý: Nếu mã nguồn có khai báo `package`, hãy đảm bảo chạy đúng tên package hoặc mở trực tiếp bằng IntelliJ/VS Code).*
+*(Note: If the source files include `package` declarations, make sure to run them with their corresponding package names or open the project directly in IntelliJ IDEA / VS Code.)*
 
 ---
 
-## 🤝 Đóng góp & Liên hệ
+## 🤝 Contributing & Contact
 
-Dự án được phát triển phục vụ mục đích học tập và nghiên cứu môn **Cấu trúc dữ liệu & Giải thuật (DSA)**.
+This project was developed for learning and research purposes in the **Data Structures and Algorithms (DSA)** course.
 
-- **Tác giả:** [nhtptt](https://github.com/nhtptt)
-- Nếu thấy dự án hữu ích, đừng quên tặng mình một **Star** ⭐ nhé!
+- **Author:** [nhtptt](https://github.com/nhtptt)
+- If you find this project helpful, feel free to give it a **Star** ⭐!
 
 <div align="center">
   <sub>Made with ❤️ and Java ☕</sub>
